@@ -5,6 +5,7 @@ import com.authservice.domain.USER_ROLE;
 import com.authservice.domain.USER_STATUS;
 import com.authservice.entity.UserEntity;
 import com.authservice.usecase.user.add.AddUserUseCaseRequest;
+import com.authservice.usecase.user.get.GetUserUseCaseResponse;
 
 public class UserConvertor {
 
@@ -19,5 +20,17 @@ public class UserConvertor {
         userEntity.setUserRole(USER_ROLE.CUSTOMER);
         userEntity.setUserStatus(USER_STATUS.PENDING);
         return userEntity;
+    }
+
+    public static GetUserUseCaseResponse toGetAllUSer(UserEntity user){
+        return new GetUserUseCaseResponse(
+                user.getId(),
+                user.getFullName(),
+                user.getUserName(),
+                user.getEmail(),
+                user.getUserRole(),
+                user.getUserStatus(),
+                user.getCreatedAt()
+        );
     }
 }

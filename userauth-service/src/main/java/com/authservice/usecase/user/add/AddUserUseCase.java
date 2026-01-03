@@ -22,6 +22,7 @@ public class AddUserUseCase implements UseCase<AddUserUseCaseRequest,AddUserUseC
         var userEntity= UserConvertor.toEntity(request);
         return userRepository.save(userEntity)
                 .map(userData-> new AddUserUseCaseResponse("User added successfully", userEntity.getId()))
-                .onErrorResume(err->Mono.error(new Throwable("Error on adding user"+ err.getLocalizedMessage())));
+                .onErrorResume(err->Mono.error(new Throwable(
+                        "Error on adding user"+ err.getLocalizedMessage())));
     }
 }
