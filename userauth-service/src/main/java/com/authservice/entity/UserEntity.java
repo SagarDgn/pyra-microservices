@@ -29,6 +29,7 @@ public class UserEntity {
     private String fullName;
 
     @MappedProperty("user_name")
+    @Index(columns = {}, unique = true)
     private String userName;
 
     @MappedProperty("user_email")
@@ -43,6 +44,8 @@ public class UserEntity {
     @MappedProperty(value = "user_status", type = DataType.STRING)
     private USER_STATUS userStatus;
 
+    private Boolean isLoggedIn;
+
     @MappedProperty("created_date")
     @DateCreated
     private Instant createdAt;
@@ -50,4 +53,5 @@ public class UserEntity {
     @MappedProperty("updated_date")
     @DateUpdated
     private Instant updatedDate;
+
 }

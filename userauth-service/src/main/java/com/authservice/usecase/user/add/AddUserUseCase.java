@@ -3,6 +3,7 @@ package com.authservice.usecase.user.add;
 import com.authservice.convertor.UserConvertor;
 import com.authservice.core.usecase.UseCase;
 import com.authservice.repository.UserRepository;
+import com.authservice.service.UserNameGeneratorService;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import reactor.core.publisher.Mono;
@@ -12,17 +13,21 @@ public class AddUserUseCase implements UseCase<AddUserUseCaseRequest,AddUserUseC
 
     private final UserRepository userRepository;
 
+    private final UserNameGeneratorService userNameGeneratorService;
+
     @Inject
-    public AddUserUseCase(UserRepository userRepository){
+    public AddUserUseCase(UserRepository userRepository,
+                          UserNameGeneratorService userNameGeneratorService){
         this.userRepository= userRepository;
+        this.userNameGeneratorService=userNameGeneratorService;
     }
 
     @Override
     public Mono<AddUserUseCaseResponse> execute(AddUserUseCaseRequest request){
-        var userEntity= UserConvertor.toEntity(request);
-        return userRepository.save(userEntity)
-                .map(userData-> new AddUserUseCaseResponse("User added successfully", userEntity.getId()))
-                .onErrorResume(err->Mono.error(new Throwable(
-                        "Error on adding user"+ err.getLocalizedMessage())));
+        return userNameGeneratorService.generate(request.fullName())
+                .map(username->UserConvertor.toEntity(request,username))
+                .flatMap(userRepository::save)
+                .map(userData-> new AddUserUseCaseResponse("User added successfully", userData.getId(), userData.getUserName()))
+                .onErrorResume(err->Mono.error(new Throwable("Error on adding user"+ err.getLocalizedMessage())));
     }
 }

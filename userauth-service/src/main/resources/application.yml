@@ -1,6 +1,8 @@
 micronaut:
   application:
     name: userauth-service
+  server:
+    port: 8081
 r2dbc:
   datasources:
     default:

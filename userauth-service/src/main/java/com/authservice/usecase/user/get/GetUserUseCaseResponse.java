@@ -12,7 +12,7 @@ public record GetUserUseCaseResponse(
         Integer userId,
         String fullName,
         String userName,
-        String password,
+        String email,
         USER_ROLE role,
         USER_STATUS status,
         Instant createdAt

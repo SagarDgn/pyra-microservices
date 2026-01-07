@@ -8,21 +8,21 @@ import com.authservice.usecase.user.add.AddUserUseCaseRequest;
 import com.authservice.usecase.user.get.GetUserUseCaseResponse;
 
 public class UserConvertor {
-
     private UserConvertor(){}
 
-    public static UserEntity toEntity(AddUserUseCaseRequest request){
+    public static UserEntity toEntity(AddUserUseCaseRequest request,String userName){
         UserEntity userEntity= new UserEntity();
         userEntity.setFullName(request.fullName());
-        userEntity.setUserName(request.userName());
+        userEntity.setUserName(userName);
         userEntity.setEmail(request.email());
         userEntity.setPassword(SecurityUtils.hashPassword(request.password()));
         userEntity.setUserRole(USER_ROLE.CUSTOMER);
         userEntity.setUserStatus(USER_STATUS.PENDING);
+        userEntity.setIsLoggedIn(false);
         return userEntity;
     }
 
-    public static GetUserUseCaseResponse toGetAllUSer(UserEntity user){
+    public static GetUserUseCaseResponse toGetUserData(UserEntity user){
         return new GetUserUseCaseResponse(
                 user.getId(),
                 user.getFullName(),

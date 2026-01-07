@@ -12,10 +12,6 @@ public record AddUserUseCaseRequest(
         @NotBlank(message = "Full name is required")
         String fullName,
 
-        @Size(min = 3)
-        @NotBlank(message = "Username is required")
-        String userName,
-
         @NotBlank(message = "Email is required")
         @Email(message = "Should be proper email format")
         String email,

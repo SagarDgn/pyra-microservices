@@ -7,7 +7,8 @@ import io.micronaut.serde.annotation.Serdeable;
 public record AddUserUseCaseResponse(
 
         String message,
-        Integer id
+        Integer id,
+        String userName
 )
 implements UseCase.Response {
 }

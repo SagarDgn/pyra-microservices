@@ -6,9 +6,6 @@ import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import reactor.core.publisher.Flux;
 
-
-import java.util.List;
-
 @Singleton
 public class GetUserUseCase {
     private final UserRepository userRepository;
@@ -20,7 +17,7 @@ public class GetUserUseCase {
 
     public Flux<GetUserUseCaseResponse> execute(){
         return userRepository.findAll()
-                .map(UserConvertor::toGetAllUSer)
+                .map(UserConvertor::toGetUserData)
                 .onErrorResume(err-> Flux.error(new Throwable(
                         "Error on fetching user" +err.getLocalizedMessage())));
     }
