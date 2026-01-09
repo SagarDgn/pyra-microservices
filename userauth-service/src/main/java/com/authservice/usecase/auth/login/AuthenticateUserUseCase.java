@@ -1,11 +1,11 @@
 package com.authservice.usecase.auth.login;
 
-import com.authservice.core.security.JwtUtils;
-import com.authservice.core.security.SecurityUtils;
 import com.authservice.core.usecase.UseCase;
 import com.authservice.repository.UserRepository;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
+import pyra.security.jwt.JwtUtils;
+import pyra.security.password.SecurityUtils;
 import reactor.core.publisher.Mono;
 
 

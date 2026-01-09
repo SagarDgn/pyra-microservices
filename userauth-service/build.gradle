@@ -10,6 +10,7 @@ group = "com.authservice"
 
 repositories {
     mavenCentral()
+    mavenLocal()
 }
 
 dependencies {
@@ -31,6 +32,8 @@ dependencies {
     testImplementation("io.micronaut:micronaut-http-client")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testResourcesService("org.postgresql:postgresql")
+
+    implementation 'pyra.security:SecurityService:1.0-SNAPSHOT'
 
     // https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt
     implementation("io.jsonwebtoken:jjwt:0.12.6")
